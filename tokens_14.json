@@ -1,0 +1,212 @@
+[
+  {
+    "variant": 3,
+    "line": 1,
+    "token": "const"
+  },
+  {
+    "variant": 2,
+    "ident": "k",
+    "line": 1,
+    "token": "ident"
+  },
+  {
+    "variant": 5,
+    "line": 1,
+    "token": "="
+  },
+  {
+    "variant": 1,
+    "value": 5,
+    "line": 1,
+    "token": "literal"
+  },
+  {
+    "variant": 7,
+    "line": 1,
+    "token": ","
+  },
+  {
+    "variant": 2,
+    "ident": "l",
+    "line": 1,
+    "token": "ident"
+  },
+  {
+    "variant": 5,
+    "line": 1,
+    "token": "="
+  },
+  {
+    "variant": 1,
+    "value": 8,
+    "line": 1,
+    "token": "literal"
+  },
+  {
+    "variant": 8,
+    "line": 1,
+    "token": ";"
+  },
+  {
+    "variant": 9,
+    "line": 3,
+    "token": "procedure"
+  },
+  {
+    "variant": 2,
+    "ident": "run",
+    "line": 3,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 3,
+    "token": ";"
+  },
+  {
+    "variant": 4,
+    "line": 4,
+    "token": "var"
+  },
+  {
+    "variant": 2,
+    "ident": "I",
+    "line": 4,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 4,
+    "token": ";"
+  },
+  {
+    "variant": 17,
+    "line": 5,
+    "token": "while"
+  },
+  {
+    "variant": 2,
+    "ident": "I",
+    "line": 5,
+    "token": "ident"
+  },
+  {
+    "variant": 24,
+    "line": 5,
+    "token": "<="
+  },
+  {
+    "variant": 2,
+    "ident": "k",
+    "line": 5,
+    "token": "ident"
+  },
+  {
+    "variant": 19,
+    "line": 5,
+    "token": "do"
+  },
+  {
+    "variant": 2,
+    "ident": "I",
+    "line": 5,
+    "token": "ident"
+  },
+  {
+    "variant": 6,
+    "line": 5,
+    "token": ":="
+  },
+  {
+    "variant": 2,
+    "ident": "I",
+    "line": 5,
+    "token": "ident"
+  },
+  {
+    "variant": 28,
+    "line": 5,
+    "token": "-"
+  },
+  {
+    "variant": 1,
+    "value": 1,
+    "line": 5,
+    "token": "literal"
+  },
+  {
+    "variant": 8,
+    "line": 5,
+    "token": ";"
+  },
+  {
+    "variant": 9,
+    "line": 7,
+    "token": "procedure"
+  },
+  {
+    "variant": 2,
+    "ident": "print",
+    "line": 7,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 7,
+    "token": ";"
+  },
+  {
+    "variant": 12,
+    "line": 8,
+    "token": "!"
+  },
+  {
+    "variant": 30,
+    "line": 8,
+    "token": "("
+  },
+  {
+    "variant": 2,
+    "ident": "k",
+    "line": 8,
+    "token": "ident"
+  },
+  {
+    "variant": 25,
+    "line": 8,
+    "token": "*"
+  },
+  {
+    "variant": 2,
+    "ident": "l",
+    "line": 8,
+    "token": "ident"
+  },
+  {
+    "variant": 31,
+    "line": 8,
+    "token": ")"
+  },
+  {
+    "variant": 8,
+    "line": 8,
+    "token": ";"
+  },
+  {
+    "variant": 10,
+    "line": 10,
+    "token": "call"
+  },
+  {
+    "variant": 2,
+    "ident": "print",
+    "line": 10,
+    "token": "ident"
+  },
+  {
+    "variant": 29,
+    "line": 10,
+    "token": "."
+  }
+]

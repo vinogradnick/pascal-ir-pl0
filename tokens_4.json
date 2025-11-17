@@ -1,0 +1,34 @@
+[
+  {
+    "variant": 14,
+    "line": 1,
+    "token": "begin"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 2,
+    "token": "ident"
+  },
+  {
+    "variant": 6,
+    "line": 2,
+    "token": ":="
+  },
+  {
+    "variant": 1,
+    "value": 0,
+    "line": 2,
+    "token": "literal"
+  },
+  {
+    "variant": 15,
+    "line": 3,
+    "token": "end"
+  },
+  {
+    "variant": 29,
+    "line": 3,
+    "token": "."
+  }
+]

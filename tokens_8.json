@@ -1,0 +1,161 @@
+[
+  {
+    "variant": 4,
+    "line": 1,
+    "token": "var"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 1,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 1,
+    "token": ";"
+  },
+  {
+    "variant": 9,
+    "line": 3,
+    "token": "procedure"
+  },
+  {
+    "variant": 2,
+    "ident": "p",
+    "line": 3,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 3,
+    "token": ";"
+  },
+  {
+    "variant": 4,
+    "line": 4,
+    "token": "var"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 5,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 5,
+    "token": ";"
+  },
+  {
+    "variant": 14,
+    "line": 6,
+    "token": "begin"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 7,
+    "token": "ident"
+  },
+  {
+    "variant": 6,
+    "line": 7,
+    "token": ":="
+  },
+  {
+    "variant": 1,
+    "value": 0,
+    "line": 7,
+    "token": "literal"
+  },
+  {
+    "variant": 15,
+    "line": 8,
+    "token": "end"
+  },
+  {
+    "variant": 8,
+    "line": 8,
+    "token": ";"
+  },
+  {
+    "variant": 9,
+    "line": 10,
+    "token": "procedure"
+  },
+  {
+    "variant": 2,
+    "ident": "p",
+    "line": 10,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 10,
+    "token": ";"
+  },
+  {
+    "variant": 14,
+    "line": 11,
+    "token": "begin"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 12,
+    "token": "ident"
+  },
+  {
+    "variant": 12,
+    "line": 12,
+    "token": "!"
+  },
+  {
+    "variant": 5,
+    "line": 12,
+    "token": "="
+  },
+  {
+    "variant": 1,
+    "value": 1,
+    "line": 12,
+    "token": "literal"
+  },
+  {
+    "variant": 15,
+    "line": 13,
+    "token": "end"
+  },
+  {
+    "variant": 8,
+    "line": 13,
+    "token": ";"
+  },
+  {
+    "variant": 14,
+    "line": 15,
+    "token": "begin"
+  },
+  {
+    "variant": 10,
+    "line": 16,
+    "token": "call"
+  },
+  {
+    "variant": 2,
+    "ident": "p",
+    "line": 16,
+    "token": "ident"
+  },
+  {
+    "variant": 15,
+    "line": 17,
+    "token": "end"
+  },
+  {
+    "variant": 29,
+    "line": 17,
+    "token": "."
+  }
+]

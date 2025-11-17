@@ -1,0 +1,201 @@
+<div class="testcases-details-container">
+    <h2 class="title" translate="ideTestcasesDetail.testcases">Testcases</h2>
+    <div class="cg-ide-testcases-details" expert-mode="expertMode()" edit-testcase="editTestcase()"
+        api="apis.testcases"> <!---->
+        <div class="testcase" title="Simple example" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">01</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Simple example</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase open" title="While and If" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">02</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">While and If</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+            <div class="testcase-content with-edit-button" ng-if="openTestcase === $index"
+                ng-class="{'with-edit-button': expertMode}" ng-init="api.downloadTestcase(testcase)">
+                <div class="testcase-content-texts">
+                    <pre class="testcase-text testcase-in" ng-bind="testcase.input">15
+VAR
+    INPUT, COUNT;
+BEGIN
+ COUNT := +2;
+ WHILE COUNT # 0 DO
+ BEGIN
+   COUNT := COUNT - 1;
+   ? INPUT;
+   IF INPUT &lt; 10 THEN 
+      WHILE INPUT &lt; 10 DO
+        ! INPUT;
+   IF INPUT &gt;= 10 THEN
+     ! -1
+  END
+END.</pre> <!---->
+                    <pre class="testcase-text testcase-out" ng-if="api.needOut" ng-bind="testcase.output">jmp 0, 1
+int 0, 5
+lit 0, 2
+sto 0, 4
+lod 0, 4
+lit 0, 0
+opr 0, 8
+jpc 0, 33
+lod 0, 4
+lit 0, 1
+opr 0, 3
+sto 0, 4
+opr 0, 14
+sto 0, 3
+lod 0, 3
+lit 0, 10
+opr 0, 9
+jpc 0, 25
+lod 0, 3
+lit 0, 10
+opr 0, 9
+jpc 0, 25
+lod 0, 3
+opr 0, 13
+jmp 0, 18
+lod 0, 3
+lit 0, 10
+opr 0, 10
+jpc 0, 32
+lit 0, 1
+opr 0, 1
+opr 0, 13
+jmp 0, 4
+opr 0, 0</pre><!----> <!---->
+                </div> <!----><button class="edit-button" ng-if="expertMode" ng-click="editTestcase(testcase)"
+                    translate="ideTestcasesDetail.sendToIde">Send to ide</button><!---->
+            </div><!---->
+        </div><!---->
+        <div class="testcase" title="Procedure" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">03</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Procedure</h3><!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Unknown variable" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">04</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Unknown variable</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="; missing" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">05</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">; missing</h3><!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Invalid expression" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">06</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Invalid expression</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Missing symbol" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">07</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Missing symbol</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Already exist" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">08</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Already exist</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Constant already exist" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">09</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Constant already exist</h3>
+                <!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Variable already exist" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">10</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Variable already exist</h3>
+                <!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Invalid statement" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">11</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Invalid statement</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Odd or Neg" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">12</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Odd or Neg</h3><!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Scope" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">13</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Scope</h3><!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="No BEGIN" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">14</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">No BEGIN</h3><!----> <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Crazy format" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">15</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Crazy format</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+        <div class="testcase" title="Nested procedures" ng-class="{open: openTestcase === $index}"
+            ng-repeat="testcase in api.testcases">
+            <div class="testcase-header" ng-click="toggleTestcase($index)">
+                <div class="testcase-number" ng-bind="$index+1 | zeroPad:2">16</div> <!---->
+                <h3 class="testcase-name" ng-if="testcase.label" ng-bind="testcase.label">Nested procedures</h3><!---->
+                <!---->
+                <div class="open-button" translate="ideTestcasesDetail.open">view</div>
+            </div> <!---->
+        </div><!---->
+    </div>
+</div>

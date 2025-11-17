@@ -1,0 +1,264 @@
+{
+  "displayName": "ProgramDeclAst",
+  "consts": [],
+  "variables": [
+    {
+      "displayName": "VariableDeclAst",
+      "name": "i"
+    }
+  ],
+  "procedures": [
+    {
+      "displayName": "ProcedureDeclAst",
+      "consts": [],
+      "variables": [],
+      "procedures": [],
+      "statement": {
+        "displayName": "BeginStatementAst",
+        "statements": [
+          {
+            "displayName": "AssignStatementAst",
+            "lvalue": {
+              "displayName": "DeclRefExpr",
+              "name": "i"
+            },
+            "rvalue": {
+              "displayName": "BinaryExprAst",
+              "operation": 27,
+              "lhs": {
+                "displayName": "DeclRefExpr",
+                "name": "i"
+              },
+              "rhs": {
+                "displayName": "NumberExprAst",
+                "val": 1
+              }
+            }
+          }
+        ]
+      },
+      "name": "f"
+    },
+    {
+      "displayName": "ProcedureDeclAst",
+      "consts": [],
+      "variables": [
+        {
+          "displayName": "VariableDeclAst",
+          "name": "j"
+        }
+      ],
+      "procedures": [
+        {
+          "displayName": "ProcedureDeclAst",
+          "consts": [],
+          "variables": [],
+          "procedures": [],
+          "statement": {
+            "displayName": "BeginStatementAst",
+            "statements": [
+              {
+                "displayName": "AssignStatementAst",
+                "lvalue": {
+                  "displayName": "DeclRefExpr",
+                  "name": "j"
+                },
+                "rvalue": {
+                  "displayName": "DeclRefExpr",
+                  "name": "i"
+                }
+              },
+              {
+                "displayName": "AssignStatementAst",
+                "lvalue": {
+                  "displayName": "DeclRefExpr",
+                  "name": "i"
+                },
+                "rvalue": {
+                  "displayName": "BinaryExprAst",
+                  "operation": 28,
+                  "lhs": {
+                    "displayName": "UnaryExprAst",
+                    "operation": 28,
+                    "expression": {
+                      "displayName": "NumberExprAst",
+                      "val": 64
+                    }
+                  },
+                  "rhs": {
+                    "displayName": "DeclRefExpr",
+                    "name": "j"
+                  }
+                }
+              },
+              {
+                "displayName": "CallStatementAst",
+                "ref": {
+                  "displayName": "DeclProcExpr",
+                  "name": "f"
+                }
+              }
+            ]
+          },
+          "name": "k"
+        },
+        {
+          "displayName": "ProcedureDeclAst",
+          "consts": [],
+          "variables": [],
+          "procedures": [],
+          "statement": {
+            "displayName": "BeginStatementAst",
+            "statements": [
+              {
+                "displayName": "AssignStatementAst",
+                "lvalue": {
+                  "displayName": "DeclRefExpr",
+                  "name": "i"
+                },
+                "rvalue": {
+                  "displayName": "BinaryExprAst",
+                  "operation": 28,
+                  "lhs": {
+                    "displayName": "DeclRefExpr",
+                    "name": "i"
+                  },
+                  "rhs": {
+                    "displayName": "NumberExprAst",
+                    "val": 1
+                  }
+                }
+              },
+              {
+                "displayName": "CallStatementAst",
+                "ref": {
+                  "displayName": "DeclProcExpr",
+                  "name": "k"
+                }
+              }
+            ]
+          },
+          "name": "m"
+        }
+      ],
+      "statement": {
+        "displayName": "BeginStatementAst",
+        "statements": [
+          {
+            "displayName": "AssignStatementAst",
+            "lvalue": {
+              "displayName": "DeclRefExpr",
+              "name": "i"
+            },
+            "rvalue": {
+              "displayName": "BinaryExprAst",
+              "operation": 27,
+              "lhs": {
+                "displayName": "DeclRefExpr",
+                "name": "i"
+              },
+              "rhs": {
+                "displayName": "NumberExprAst",
+                "val": 2
+              }
+            }
+          },
+          {
+            "displayName": "CallStatementAst",
+            "ref": {
+              "displayName": "DeclProcExpr",
+              "name": "f"
+            }
+          },
+          {
+            "displayName": "CallStatementAst",
+            "ref": {
+              "displayName": "DeclProcExpr",
+              "name": "m"
+            }
+          }
+        ]
+      },
+      "name": "g"
+    },
+    {
+      "displayName": "ProcedureDeclAst",
+      "consts": [],
+      "variables": [],
+      "procedures": [],
+      "statement": {
+        "displayName": "BeginStatementAst",
+        "statements": [
+          {
+            "displayName": "AssignStatementAst",
+            "lvalue": {
+              "displayName": "DeclRefExpr",
+              "name": "i"
+            },
+            "rvalue": {
+              "displayName": "BinaryExprAst",
+              "operation": 27,
+              "lhs": {
+                "displayName": "DeclRefExpr",
+                "name": "i"
+              },
+              "rhs": {
+                "displayName": "NumberExprAst",
+                "val": 3
+              }
+            }
+          },
+          {
+            "displayName": "CallStatementAst",
+            "ref": {
+              "displayName": "DeclProcExpr",
+              "name": "g"
+            }
+          }
+        ]
+      },
+      "name": "h"
+    }
+  ],
+  "statement": {
+    "displayName": "BeginStatementAst",
+    "statements": [
+      {
+        "displayName": "ReadStatementAst",
+        "ref": {
+          "displayName": "DeclRefExpr",
+          "name": "i"
+        }
+      },
+      {
+        "displayName": "CallStatementAst",
+        "ref": {
+          "displayName": "DeclProcExpr",
+          "name": "h"
+        }
+      },
+      {
+        "displayName": "CallStatementAst",
+        "ref": {
+          "displayName": "DeclProcExpr",
+          "name": "g"
+        }
+      },
+      {
+        "displayName": "PrintStatementAst",
+        "ref": {
+          "displayName": "BinaryExprAst",
+          "operation": 25,
+          "lhs": {
+            "displayName": "DeclRefExpr",
+            "name": "i"
+          },
+          "rhs": {
+            "displayName": "NumberExprAst",
+            "val": 2
+          }
+        }
+      }
+    ]
+  }
+}

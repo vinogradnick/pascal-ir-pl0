@@ -1,0 +1,98 @@
+[
+  {
+    "variant": 4,
+    "line": 1,
+    "token": "var"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 2,
+    "token": "ident"
+  },
+  {
+    "variant": 7,
+    "line": 2,
+    "token": ","
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 2,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 2,
+    "token": ";"
+  },
+  {
+    "variant": 9,
+    "line": 4,
+    "token": "procedure"
+  },
+  {
+    "variant": 2,
+    "ident": "sub",
+    "line": 4,
+    "token": "ident"
+  },
+  {
+    "variant": 8,
+    "line": 4,
+    "token": ";"
+  },
+  {
+    "variant": 14,
+    "line": 5,
+    "token": "begin"
+  },
+  {
+    "variant": 2,
+    "ident": "i",
+    "line": 6,
+    "token": "ident"
+  },
+  {
+    "variant": 6,
+    "line": 6,
+    "token": ":="
+  },
+  {
+    "variant": 1,
+    "value": 0,
+    "line": 6,
+    "token": "literal"
+  },
+  {
+    "variant": 15,
+    "line": 7,
+    "token": "end"
+  },
+  {
+    "variant": 14,
+    "line": 9,
+    "token": "begin"
+  },
+  {
+    "variant": 10,
+    "line": 10,
+    "token": "call"
+  },
+  {
+    "variant": 2,
+    "ident": "sub",
+    "line": 10,
+    "token": "ident"
+  },
+  {
+    "variant": 15,
+    "line": 11,
+    "token": "end"
+  },
+  {
+    "variant": 29,
+    "line": 11,
+    "token": "."
+  }
+]
