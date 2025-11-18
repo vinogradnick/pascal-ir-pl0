@@ -65,8 +65,11 @@ export class Parser {
       this.cursor++;
     }
   }
+  viewNext() {
+    return this.tokens[this.cursor + 1];
+  }
 
-  consume(token: Token) {
+  consume(token: Token, line: number = 0) {
     const _tock = this.tokens[this.cursor];
 
     if (_tock.variant === token) {
@@ -74,7 +77,7 @@ export class Parser {
       return _tock;
     }
 
-    throw new TokenError(this.tokens[this.cursor - 1], token);
+    throw new TokenError(this.tokens[this.cursor - 1], token, line);
   }
 
   _readConst() {
@@ -103,7 +106,8 @@ export class Parser {
       constants.push(constant);
       this.advanceIf(Token.tok_comma);
     }
-    this.advanceIf(Token.tok_semicolon);
+    this.consume(Token.tok_semicolon);
+
     Logger.exit();
     return constants;
   }
@@ -127,7 +131,7 @@ export class Parser {
       constants.push(constant);
       this.advanceIf(Token.tok_comma);
     }
-    this.advanceIf(Token.tok_semicolon);
+    this.consume(Token.tok_semicolon);
 
     return constants;
   }
@@ -157,13 +161,14 @@ export class Parser {
     }
     this.symbolTable[`procedure_${name.ident}`] = true;
 
-    this.consume(Token.tok_semicolon);
+    this.consume(Token.tok_semicolon, name.line);
 
     const constants = this.readConstants();
     const variables = this.readVariables();
     const procedures = this.readProcedures();
 
     const body = this._readStatement();
+    this.advanceIf(Token.tok_semicolon);
 
     return new ProcedureDeclAst(
       name.ident,
@@ -274,8 +279,6 @@ export class Parser {
 
     const expr = this._readExpr();
 
-    this.advanceIf(Token.tok_semicolon);
-
     const res = new AssignStatementAst(
       new DeclRefExpr(ident!).withMeta({ line, token }),
       expr
@@ -291,7 +294,6 @@ export class Parser {
     Logger.enter("_readCall");
     this.consume(Token.tok_call);
     const res = this.consume(Token.tok_ident);
-    this.advanceIf(Token.tok_semicolon);
 
     Logger.exit();
     return new CallStatementAst(
@@ -302,7 +304,7 @@ export class Parser {
     Logger.enter("_readRead");
     this.consume(Token.tok_read);
     const res = this.consume(Token.tok_ident);
-    this.advanceIf(Token.tok_semicolon);
+
     Logger.exit();
     return new ReadStatementAst(
       new DeclRefExpr(res.ident!).withMeta({ token: res, line: res.line })
@@ -312,7 +314,6 @@ export class Parser {
     Logger.enter("_readPrint");
     this.consume(Token.tok_print);
     const res = this._readExpr();
-    this.advanceIf(Token.tok_semicolon);
 
     const ast = new PrintStatementAst(res).withMeta({
       line: this.current.line,
@@ -396,7 +397,8 @@ export class Parser {
       case Token.tok_while:
         return this._readWhile();
       default:
-        console.error(`CurrentError: ${this.current.toString()} `);
+        // console.log(`CurrentError:${this.viewNext().toString()}`);
+        console.error(`CurrentError: ${this.current.toString()}`);
         return;
     }
   }
@@ -406,14 +408,16 @@ export class Parser {
     Logger.enter("_readStatementBegin");
 
     if (this.current.is(Token.tok_begin)) {
-      this.advance();
+      this.consume(Token.tok_begin);
       while (!this.current.is(Token.tok_end)) {
         const content = this._readStatement();
-
         statement.statements.push(content!);
+        const next = this.viewNext();
+        if (this.current.is(Token.tok_semicolon) && !next.is(Token.tok_end)) {
+          this.consume(Token.tok_semicolon);
+        }
       }
-      this.advanceIf(Token.tok_end);
-      this.advanceIf(Token.tok_semicolon);
+      this.consume(Token.tok_end);
     }
     Logger.exit();
     return statement;

@@ -8,7 +8,7 @@ export function visitReadStatementAst(
 ) {
   const ctx = this.ctx;
 
-  const item = ctx.scope.getSymbol(node.ref);
+  const item = ctx.scope.findSymbolSeq(node.ref);
 
   const upper = ctx.scope.getUpper(item);
 

@@ -42,6 +42,9 @@ export class SymbolTable {
   findManyByLabel(label: string) {
     return this.elements.filter((x) => x.label === label);
   }
+  findManyByScopeLabel({ label, scope }: { label: string; scope: string }) {
+    return this.elements.filter((x) => x.label === label && x.scope === scope);
+  }
 }
 
 export class ScopeManager {
@@ -115,6 +118,21 @@ export class ScopeManager {
   }
   insertSymbol(value: SymbolTableElement) {
     this.table.set(value);
+  }
+
+  getByScopeLabel(label: string, scope: string) {
+    return this.table.findManyByScopeLabel({ label, scope });
+  }
+
+  findSymbolSeq(node: { name: string } | AstElement | SymbolTableElement) {
+    if ("name" in node) {
+      let [item] = this.getByScopeLabel(node.name, this.ctx.scope.get().name);
+
+      if (!item) {
+        item = this.getSymbol(node);
+      }
+      return item;
+    }
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

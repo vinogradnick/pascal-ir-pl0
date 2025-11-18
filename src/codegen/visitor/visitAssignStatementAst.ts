@@ -12,7 +12,7 @@ export function visitAssignStatementAst(
 
   node.rvalue.accept(this);
 
-  const smb = ctx.scope.getSymbol(node.lvalue);
+  const smb = ctx.scope.findSymbolSeq(node.lvalue);
 
   if (!smb) {
     const token = node?.lvalue?.meta?.token;

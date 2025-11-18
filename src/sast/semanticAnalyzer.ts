@@ -70,10 +70,12 @@ export class SemanticVisitor {
       .build();
 
     if (this.ctx.scope.hasSymbol(constant)) {
-      const token = this.tokens.find((token) => token.ident === node.name);
+      const token = this.tokens
+        .filter((token) => token.ident === node.name)
+        .at(-1);
 
       if (token) {
-        throw new ParserError(`Line ${token.line + 1}: const already defined`);
+        throw new ParserError(`Line ${token.line}: const already defined`);
       }
     }
     this.ctx.scope.insertSymbol(constant);

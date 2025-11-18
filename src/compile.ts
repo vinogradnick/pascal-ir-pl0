@@ -1,10 +1,10 @@
 import { CodeGenVisitor } from "./codegen/codegen";
 import { compareIR } from "./compareIR";
+import { printIr } from "./formatAligned";
 import { Lexer } from "./lexer/lexer";
 import { Logger } from "./logger/Logger";
 import { Parser } from "./parser/parser";
 import { semanticAnalyzer } from "./sast/semanticAnalyzer";
-import { throwError } from "./throwError";
 
 export function compile(
   source: string,
@@ -30,9 +30,12 @@ export function compile(
 
   // printIRTable();
   // compareIR(codegenResult.getResult());
+
+  // printIr(codegenResult);
+
   const actual = codegenResult.getCleanResult();
 
-  if (printIR) console.log(actual.join("\n"));
+  console.log(actual.join("\n"));
 
   return codegenResult;
 }

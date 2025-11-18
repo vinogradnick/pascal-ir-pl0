@@ -38,6 +38,8 @@ export function visitProcedureDeclAst(
 
   node.procedures.forEach((element) => element.accept(this));
 
+  ctx.irState.update(inst.id, { address: ctx.irState.size });
+
   visitVariableList.call(this, node.variables, true);
 
   node.statement.accept(this);

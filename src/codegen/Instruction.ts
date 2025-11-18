@@ -51,6 +51,10 @@ export class Instruction {
   }
 
   public infoString() {
+    if (this.debug) {
+      return `<${this.comment}>`;
+    }
+
     return `${this.kind.toLowerCase()} ${this.level}, ${this.address}\t\t\t;${
       this.comment || ""
     }`;

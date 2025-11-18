@@ -5,7 +5,7 @@ export class TokenError extends Error {
   expected: string;
   line: number;
 
-  constructor(received: Tok, expected: Token) {
+  constructor(received: Tok, expected: Token, line: number = 0) {
     super(
       `Token mismatch: expected "${
         TOKEN_MAPPING[expected]
@@ -15,7 +15,7 @@ export class TokenError extends Error {
     this.received = received.toString();
     this.expected = TOKEN_MAPPING[expected];
 
-    this.line = received.line;
+    this.line = line || received.line;
 
     if (Error.captureStackTrace) {
       Error.captureStackTrace(this, TokenError);
